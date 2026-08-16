@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+body {
+  background-color: #171b2e;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(242, 169, 59, 0.06), transparent 45%),
+    radial-gradient(circle at 100% 30%, rgba(232, 86, 44, 0.05), transparent 40%);
+  color: #f5f0e6;
+}
+
+/* Boarding-pass perforation: a dashed circle "notch" cut into a card edge */
+.perforation {
+  background-image: radial-gradient(circle, #171b2e 6px, transparent 6.5px);
+  background-size: 20px 20px;
+  background-position: -6px center;
+  background-repeat: repeat-y;
+}
+
+/* Signature route-line: dotted vertical connector between itinerary stops */
+.route-line {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #f2a93b 0,
+    #f2a93b 3px,
+    transparent 3px,
+    transparent 9px
+  );
+  width: 2px;
+}
+
+::selection {
+  background: #f2a93b;
+  color: #171b2e;
+}
