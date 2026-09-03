@@ -17,17 +17,7 @@ check real travel times, then returns a guaranteed-structured itinerary.
 
 ## Architecture
 
-```
-frontend/  Next.js 14 (App Router) + Tailwind
-              → POST /api/itinerary/stream (proxied to backend)
 
-backend/   FastAPI
-  services/llm_agent.py   agent loop (Anthropic tool use)
-  services/places.py      Google Places API (New), cached
-  services/routing.py     OpenRouteService matrix + nearest-neighbor ordering
-  services/cache.py       Redis (or in-memory fallback)
-  routers/itinerary.py    POST /api/itinerary, POST /api/itinerary/stream (SSE)
-```
 
 The agent has three tools: `search_places`, `estimate_travel_time`, and
 `build_itinerary` (its final answer, schema-enforced). This keeps every
@@ -75,15 +65,3 @@ npm install
 npm run dev
 ```
 
-## Notes on the pieces you'll likely swap in for production
-
-- **Auth / user accounts**: none yet — add NextAuth.js or Clerk on the
-  frontend, and a `users`/`trips` table (Postgres) on the backend to persist
-  itineraries per user.
-- **Rate limiting**: add `slowapi` on FastAPI in front of `/api/itinerary`
-  since each request triggers several paid API calls.
-- **Observability**: wire OpenTelemetry + Sentry — you especially want
-  per-agent-run latency/cost tracking since LLM calls dominate both.
-- **Map rendering**: the `lat`/`lng` on every `Place` are ready to hand to
-  Mapbox GL or `@react-google-maps/api` for a visual route — not wired up
-  in this scaffold to keep it framework-light.
